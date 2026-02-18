@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpringTech Solutions — High-trust websites</title>
+  <meta name="description"
+    content="High-trust websites for growing businesses. Design + development + content, delivered in milestones." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tailwind CDN (ok for MVP; later switch to build tool) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+
+  <style>
+    /* Small polish: soft borders & shadows like modern templates */
+    .soft-border {
+      border: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .shadow-soft {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .08);
+    }
+
+    .shadow-softer {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    }
+
+    /* Input improvements */
+    input,
+    textarea {
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(0, 0, 0, .15) !important;
+    }
+
+    /* Process step numbers */
+    .step-number {
+      background: linear-gradient(135deg, #fafafa 0%, #f4f4f5 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-zinc-900 antialiased">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur soft-border border-x-0 border-t-0">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#home" class="flex items-center gap-2 font-semibold tracking-tight">
+          <span class="inline-block h-2 w-2 rounded-full bg-gradient-to-br from-zinc-800 to-zinc-900"></span>
+          <span>SpringTechSolutions</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-600 tracking-wide">
+          <a class="navlink hover:text-zinc-900 transition-colors duration-200" href="#home">Home</a>
+          <a class="navlink hover:text-zinc-900 transition-colors duration-200" href="#work">Work</a>
+          <a class="navlink hover:text-zinc-900 transition-colors duration-200" href="#services">Services</a>
+          <a class="navlink hover:text-zinc-900 transition-colors duration-200" href="#pricing">Pricing</a>
+          <a class="navlink hover:text-zinc-900 transition-colors duration-200" href="#contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact"
+            class="hidden sm:inline-flex items-center justify-center rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white hover:bg-zinc-800 transition btn-pop">
+            Book a 10-min call
+          </a>
+
+          <button id="menuBtn"
+            class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg soft-border">
+            <span class="sr-only">Open menu</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-zinc-900">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4">
+        <div class="grid gap-2 text-sm text-zinc-700">
+          <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#home">Home</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#work">Work</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#services">Services</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#pricing">Pricing</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-zinc-50" href="#contact">Contact</a>
+          <a class="mt-2 inline-flex items-center justify-center rounded-full bg-zinc-900 px-4 py-2 font-medium text-white hover:bg-zinc-800 transition"
+            href="#contact">Book a 10-min call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="pt-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="py-12 md:py-20">
+        <div class="text-center">
+          <h1 class="mx-auto max-w-4xl text-4xl md:text-[56px] font-[650] tracking-tight leading-[1.05]">
+            High-trust websites for growing businesses.
+          </h1>
+          <p class="mx-auto mt-4 max-w-2xl text-lg md:text-[22px] text-zinc-500 leading-relaxed">
+            Design + development + content, delivered in milestones.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="#contact"
+              class="btn-pop inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white hover:bg-zinc-800 transition">
+              Book a 10-min call
+            </a>
+            <a href="#work"
+              class="inline-flex w-full sm:w-auto items-center justify-center rounded-full soft-border px-6 py-3 text-sm font-medium text-zinc-900 hover:bg-zinc-50 hover:-translate-y-0.5 transition-all duration-200">
+              See our work
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-600">
+            <span class="rounded-full soft-border px-4 py-1.5">Milestone-based delivery</span>
+            <span class="rounded-full soft-border px-4 py-1.5">Clear scope & timelines</span>
+            <span class="rounded-full soft-border px-4 py-1.5">Fast communication</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services cards row -->
+      <div id="services" class="py-10 md:py-14" data-reveal>
+        <div class="grid gap-4 md:grid-cols-3">
+          <!-- Landing Page -->
+          <div class="rounded-3xl bg-zinc-50 p-7 md:p-8 soft-border card-hover">
+            <div class="h-44 rounded-[20px] bg-zinc-50 soft-border flex items-center justify-center text-zinc-300">
+              <span class="text-sm">Preview</span>
+            </div>
+            <p class="mt-6 text-xs text-zinc-500 uppercase tracking-wide">Landing</p>
+            <h3 class="mt-2 text-xl font-semibold">Landing Pages</h3>
+            <p class="mt-3 text-2xl font-semibold text-zinc-900">$800</p>
+            <p class="text-sm text-zinc-500">7–10 days</p>
+
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-500">
+              <span class="rounded-full bg-white px-3 py-1.5 soft-border">4 revisions</span>
+              <span class="rounded-full bg-white px-3 py-1.5 soft-border">50/30/20</span>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-600 leading-relaxed">
+              <li>• 1 page, up to 7 sections</li>
+              <li>• Copy + assets support</li>
+              <li>• Form + basic SEO</li>
+            </ul>
+          </div>
+
+          <!-- Business Site -->
+          <div class="rounded-3xl bg-zinc-50 p-7 md:p-8 soft-border card-hover">
+            <div class="h-44 rounded-[20px] bg-zinc-50 soft-border flex items-center justify-center text-zinc-300">
+              <span class="text-sm">Preview</span>
+            </div>
+            <p class="mt-6 text-xs text-zinc-500 uppercase tracking-wide">Websites</p>
+            <h3 class="mt-2 text-xl font-semibold">Business Sites</h3>
+            <p class="mt-3 text-2xl font-semibold text-zinc-900">$1,500</p>
+            <p class="text-sm text-zinc-500">14–21 days</p>
+
+            <ul class="mt-9 space-y-2.5 text-sm text-zinc-600 leading-relaxed">
+              <li>• 5–7 pages</li>
+              <li>• CMS optional</li>
+              <li>• Analytics setup</li>
+            </ul>
+          </div>
+
+          <!-- Custom Apps -->
+          <div class="rounded-3xl bg-zinc-50 p-7 md:p-8 soft-border card-hover">
+            <div class="h-44 rounded-[20px] bg-zinc-50 soft-border flex items-center justify-center text-zinc-300">
+              <span class="text-sm">Preview</span>
+            </div>
+            <p class="mt-6 text-xs text-zinc-500 uppercase tracking-wide">Web Apps</p>
+            <h3 class="mt-2 text-xl font-semibold">Custom Apps</h3>
+            <p class="mt-3 text-2xl font-semibold text-zinc-900">Quoted</p>
+            <p class="text-sm text-zinc-500">Discovery call</p>
+
+            <ul class="mt-9 space-y-2.5 text-sm text-zinc-600 leading-relaxed">
+              <li>• React / Next.js</li>
+              <li>• Full custom builds</li>
+              <li>• Integrations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+
+      <div class="text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight">Pricing</h2>
+        <p class="mt-2 text-zinc-500">Transparent, upfront.</p>
+      </div>
+
+      <div class="mt-10 grid gap-4 md:grid-cols-3" data-reveal>
+
+        <!-- Landing -->
+        <div class="price-card rounded-3xl bg-white p-7 md:p-8 soft-border shadow-softer card-hover cursor-pointer"
+          data-title="Landing Page" data-price="$800"
+          data-features="Copywriting support|Responsive design|Conversion layout|4 revisions|Milestones"
+          data-addons="Extra sections — $50|Priority delivery — $150">
+
+          <p class="text-sm text-zinc-500 uppercase">Landing Page</p>
+          <p class="mt-3 text-5xl font-semibold">$800</p>
+          <p class="mt-4 text-zinc-500 text-sm">Tap to view details</p>
+        </div>
+
+
+        <!-- Business -->
+        <div class="price-card rounded-3xl bg-zinc-900 text-white p-7 md:p-8 shadow-soft card-hover cursor-pointer"
+          data-title="Business Site" data-price="$850" data-features="5 pages|Responsive|Contact form|Basic SEO"
+          data-addons="Copywriting — $300|Branding — $250|CMS setup — $350|2 weeks support — $200|Extra pages — $100/page">
+
+          <p class="text-sm uppercase text-white/70">Business Site</p>
+          <p class="mt-3 text-5xl font-semibold">$850</p>
+          <p class="mt-4 text-white/60 text-sm">Tap to view add-ons</p>
+        </div>
+
+
+        <!-- Custom -->
+        <div class="price-card rounded-3xl bg-white p-7 md:p-8 soft-border shadow-softer card-hover cursor-pointer"
+          data-title="Custom App" data-price="Contact"
+          data-features="React / Next.js|Full custom builds|Integrations|Backend support"
+          data-addons="Depends on scope">
+
+          <p class="text-sm text-zinc-500 uppercase">Custom App</p>
+          <p class="mt-3 text-5xl font-semibold">Contact</p>
+          <p class="mt-4 text-zinc-500 text-sm">Tap to view details</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- Universal Pricing Modal -->
+  <div id="cardModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none
+transition-all duration-300 flex items-center justify-center z-50">
+
+    <div id="cardModalInner" class="bg-zinc-900 text-white rounded-3xl p-10 max-w-2xl w-[92%]
+  opacity-0 scale-75 translate-y-8 transition-all duration-300 relative">
+
+      <button id="closeModal" class="absolute top-6 right-8 text-white/60 hover:text-white text-sm">
+        ✕ Close
+      </button>
+
+      <h3 id="modalTitle" class="text-3xl font-semibold mb-2"></h3>
+      <p id="modalPrice" class="text-white/70 mb-6"></p>
+
+      <ul id="modalFeatures" class="space-y-2 mb-6"></ul>
+
+      <div class="border-t border-white/10 pt-6">
+        <p class="text-white/60 mb-3">Add-ons</p>
+        <ul id="modalAddons" class="space-y-2"></ul>
+      </div>
+
+    </div>
+  </div>
+  <!-- Work -->
+  <section id="work" class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight">Who you'll work with</h2>
+        <p class="mt-2 text-zinc-500 leading-relaxed">
+          We're a small team: fast execution, direct communication, and clear milestones.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 md:grid-cols-2" data-reveal>
+        <!-- Person 1 -->
+        <div class="rounded-3xl bg-zinc-50 p-7 md:p-8 soft-border card-hover">
+          <div class="flex items-center gap-4">
+            <img src="./assets/dhruv.jpg" alt="Dhruv — Developer"
+              class="h-14 w-14 rounded-xl object-cover soft-border bg-white ring-2 ring-white"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none"
+              class="h-14 w-14 rounded-xl bg-white soft-border flex items-center justify-center text-zinc-400 font-semibold ring-2 ring-white">
+              DB</div>
+
+            <div>
+              <h3 class="text-base font-[650] leading-tight">Dhruv Bareja</h3>
+              <p class="text-sm text-zinc-500">Developer • Frontend & Full-stack</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm text-zinc-600 leading-relaxed">
+            I build fast, clean websites and web apps with a strong focus on performance and conversion.
+            I handle development, integrations, and delivery.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-500">
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">HTML/CSS/JS</span>
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">React / Next.js</span>
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">Node.js</span>
+          </div>
+        </div>
+
+        <!-- Person 2 -->
+        <div class="rounded-3xl bg-zinc-50 p-7 md:p-8 soft-border card-hover">
+          <div class="flex items-center gap-4">
+            <img src="./assets/partner.jpg" alt="Partner — Client Success"
+              class="h-14 w-14 rounded-xl object-cover soft-border bg-white ring-2 ring-white"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none"
+              class="h-14 w-14 rounded-xl bg-white soft-border flex items-center justify-center text-zinc-400 font-semibold ring-2 ring-white">
+              PS</div>
+
+            <div>
+              <h3 class="text-base font-[650] leading-tight">Adi</h3>
+              <p class="text-sm text-zinc-500">Client Success • US Calls & Delivery</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm text-zinc-600 leading-relaxed">
+            I handle client calls, requirements, and updates so the project stays smooth.
+            You get clear timelines, quick responses, and no confusion.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-500">
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">Discovery calls</span>
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">Project planning</span>
+            <span class="rounded-full bg-white px-3 py-1.5 soft-border">Client updates</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-3xl bg-white p-7 md:p-8 soft-border">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Want a quick estimate? Book a 10-minute call and we'll outline scope + timeline.
+          </p>
+          <!-- Primary CTA -->
+          <a href="#contact"
+            class="btn-primary group inline-flex items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white hover:bg-zinc-800 transition">
+            Book a 10-min call
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-16 md:py-24" data-reveal>
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight">Process</h2>
+          <p class="mt-2 text-zinc-500 leading-relaxed">Clear steps, predictable delivery.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white soft-border overflow-hidden">
+          <div class="divide-y divide-zinc-100">
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">1</span>
+              <span class="flex-1 font-medium">Discovery</span>
+            </div>
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">2</span>
+              <span class="flex-1 font-medium">Strategy</span>
+            </div>
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">3</span>
+              <span class="flex-1 font-medium">Design</span>
+            </div>
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">4</span>
+              <span class="flex-1 font-medium">Build</span>
+            </div>
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">5</span>
+              <span class="flex-1 font-medium">Launch</span>
+            </div>
+            <div class="flex items-center gap-4 p-6 transition-colors hover:bg-zinc-50/50">
+              <span
+                class="step-number flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-medium text-zinc-600">6</span>
+              <span class="flex-1 font-medium">Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 md:py-24" data-reveal>
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="mx-auto max-w-xl text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight">Let's Connect</h2>
+        <p class="mt-2 text-zinc-500">Start your project</p>
+      </div>
+
+      <div class="mx-auto mt-10 max-w-xl rounded-3xl bg-white p-7 md:p-8 soft-border shadow-softer">
+        <form id="contactForm" class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-zinc-900 mb-2">Name</label>
+            <input name="name" required
+              class="w-full rounded-xl soft-border px-4 py-3.5 outline-none focus:ring-2 focus:ring-zinc-900/8 transition-all duration-200"
+              placeholder="Your name" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-zinc-900 mb-2">Email</label>
+            <input name="email" type="email" required
+              class="w-full rounded-xl soft-border px-4 py-3.5 outline-none focus:ring-2 focus:ring-zinc-900/8 transition-all duration-200"
+              placeholder="you@example.com" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-zinc-900 mb-2">Message</label>
+            <textarea name="message" required rows="5"
+              class="w-full rounded-xl soft-border px-4 py-3.5 outline-none focus:ring-2 focus:ring-zinc-900/8 transition-all duration-200"
+              placeholder="Tell us about your project..."></textarea>
+          </div>
+
+          <button type="submit"
+            class="btn-pop w-full rounded-full bg-zinc-900 px-6 py-3.5 text-sm font-medium text-white hover:bg-zinc-800 transition">
+            Submit
+          </button>
+
+          <p id="formStatus" class="text-center text-sm text-zinc-500"></p>
+        </form>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-center gap-3 text-sm text-zinc-600">
+        <p><span class="font-medium text-zinc-900">Email:</span> info@springtechsolutions.com</p>
+        <p><span class="font-medium text-zinc-900">WhatsApp:</span> +234 704 044 4444</p>
+        <p class="text-xs text-zinc-500">We reply within 12 hours.</p>
+      </div>
+    </div>
+  </section>
+  <div id="formSkeleton" class="hidden space-y-4">
+    <div class="h-12 bg-zinc-100 rounded-xl animate-pulse"></div>
+    <div class="h-12 bg-zinc-100 rounded-xl animate-pulse"></div>
+    <div class="h-32 bg-zinc-100 rounded-xl animate-pulse"></div>
+  </div>
+  <!-- Footer -->
+  <footer class="py-12 soft-border border-x-0 border-b-0">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+        <p class="text-sm text-zinc-500">© <span id="year"></span> SpringTech Solutions. All rights reserved.</p>
+        <div class="flex gap-5 text-sm text-zinc-600">
+          <a href="#work" class="hover:text-zinc-900 transition-colors duration-200">Work</a>
+          <a href="#services" class="hover:text-zinc-900 transition-colors duration-200">Services</a>
+          <a href="#pricing" class="hover:text-zinc-900 transition-colors duration-200">Pricing</a>
+          <a href="#contact" class="hover:text-zinc-900 transition-colors duration-200">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
